@@ -27,7 +27,7 @@ except Exception:  # pragma: no cover
 
 log = logging.getLogger("services.llm")
 HTTP_DEFAULT_MODEL = {
-    "gemini": "gemini-2.0-flash",
+    "gemini": "gemini-3.8-flash",
     "groq": "llama-3.3-70b-versatile",
     "openrouter": "meta-llama/llama-3.3-70b-instruct:free",
     "openai": "gpt-4o-mini",
