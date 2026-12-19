@@ -1,0 +1,86 @@
+{
+ "generated_at": "2026-12-18T17:05:17.420957+00:00",
+ "input_rows": 57135,
+ "output_rows": 57135,
+ "train_eligible_rows": 27244,
+ "steps": [
+  {
+   "step": "schema_validation",
+   "rows_before": 57135,
+   "rows_after": 57135,
+   "detail": "missing values per column: {'price': 0, 'sqft': 0, 'bhk': 0, 'city': 0, 'locality': 0, 'posted_by': 28919, 'under_construction': 28919, 'rera': 28919, 'ready_to_move': 28919, 'resale': 0, 'latitude': 13774, 'longitude': 13774}"
+  },
+  {
+   "step": "standardise_locality_names",
+   "rows_before": 57135,
+   "rows_after": 57135,
+   "detail": "6073 locality strings changed by normalisation"
+  },
+  {
+   "step": "resolve_maharashtra_other",
+   "rows_before": 57135,
+   "rows_after": 57135,
+   "detail": "3798 of 4274 'Maharashtra-other' rows reassigned to the single Maharashtra city whose listings use the same locality name; the rest keep the label"
+  },
+  {
+   "step": "flag_impossible_values",
+   "rows_before": 57135,
+   "rows_after": 57135,
+   "detail": "74 rows flagged: {'price per sqft out of range': 65, 'under 150 sqft per bedroom': 9}"
+  },
+  {
+   "step": "flag_duplicates",
+   "rows_before": 57135,
+   "rows_after": 57135,
+   "detail": "1398 exact-content duplicates flagged (first copy kept)"
+  },
+  {
+   "step": "coordinate_quality",
+   "rows_before": 57135,
+   "rows_after": 57135,
+   "detail": "3963 rows >50 km (80 km for large regions) from their city's robust centre; 4611 rows on points shared by >= 5 localities (city-level geocodes). 809 re-imputed from the same locality's valid coordinates, 7765 left missing"
+  },
+  {
+   "step": "investigate_outliers",
+   "rows_before": 57135,
+   "rows_after": 57135,
+   "detail": "284 suspicious (extreme in city and not supported by locality); 684 extreme vs own locality; 64 extreme for the city but consistent with a premium locality (KEPT)"
+  },
+  {
+   "step": "training_eligibility",
+   "rows_before": 57135,
+   "rows_after": 27244,
+   "detail": "exclusions: {'source_A_not_used_for_training': 27451, 'duplicate': 1398, 'suspicious_outlier': 968, 'impossible_value': 74}"
+  }
+ ],
+ "price_semantics": "`price` is the TOTAL asking price in INR from listings (source B was in lakhs and converted upstream; price_per_sqft == price / sqft was verified to floating precision). These are NOT registered transaction prices.",
+ "dates": "No listing dates exist in either source, so time-based validation is impossible.",
+ "leakage_checks": [
+  "legacy dataset columns nbr_*, n10_med ... size_adj and locality_listing_count/confidence were computed on the full data (including future test rows) and are DROPPED; all v3 features are recomputed from training rows only",
+  "ready_to_move is exactly 1 - under_construction in source B (redundant, dropped from features)"
+ ],
+ "by_source": {
+  "A_metro": {
+   "rows": 28919,
+   "train_eligible": 0
+  },
+  "B_challenge": {
+   "rows": 28216,
+   "train_eligible": 27244
+  }
+ },
+ "coord_quality": {
+  "locality_level": 19642,
+  "missing": 7765,
+  "locality_imputed": 809
+ },
+ "outlier_flags": {
+  "none": 56103,
+  "locality_inconsistent": 684,
+  "suspicious_price": 284,
+  "premium_consistent_with_locality": 64
+ },
+ "cities_train_eligible": 252,
+ "localities_train_eligible": 5951,
+ "dataset_version": "v3-b25826006a"
+}

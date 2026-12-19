@@ -1,0 +1,11 @@
+city,test_rows,median_abs_pct_error,within_20pct,mae_inr
+Bangalore,877,17.5,56.0,2790401
+Maharashtra-other,812,34.4,26.0,6835319
+Noida,563,20.0,50.0,1812067
+Pune,546,14.6,65.0,1665570
+Mumbai,515,26.6,41.0,4725855
+Chennai,270,16.9,56.0,1703672
+Kolkata,244,21.1,48.0,1951638
+Jaipur,180,22.0,44.0,1570117
+Ghaziabad,109,31.5,34.0,1325535
+Gurgaon,108,24.5,40.0,3523684

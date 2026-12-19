@@ -1,0 +1,34 @@
+{
+ "sources": [
+  {
+   "name": "Housing Prices in Metropolitan Areas of India (Kaggle)",
+   "use": "supplement only (no coordinates); not used to train the shipped model",
+   "rows_after_cleaning": 28919,
+   "price_type": "asking price",
+   "dates": "not stated in the files"
+  },
+  {
+   "name": "House Price Prediction Challenge, train.csv (Kaggle)",
+   "use": "trains the shipped model and supplies comparables, distributions and locality statistics",
+   "rows_after_cleaning": 28216,
+   "price_type": "asking price",
+   "dates": "not stated in the files"
+  }
+ ],
+ "not_included": [
+  "registered transaction prices",
+  "dated listings (so no true locality price history)",
+  "legal or title verification",
+  "amenity data (loaded live from OpenStreetMap by the website)"
+ ],
+ "official_context": {
+  "RBI House Price Index (all-India, base 2022-23=100)": {
+   "Q1 2025-26": 113.4,
+   "Q2 2025-26": 112.7,
+   "Q3 2025-26": 115.6,
+   "Q2 2026-27": 120.5,
+   "yoy_Q2_2026-27_pct": 5.5,
+   "source": "Reserve Bank of India press releases; city series on RBI DBIE"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FACC89"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#tile)"/>
+  <!-- Apartment tower behind right -->
+  <rect x="33" y="16" width="18" height="36" rx="3" fill="#1E2A4A"/>
+  <rect x="37" y="22" width="3.5" height="3.5" rx="0.8" fill="#FACC89"/>
+  <rect x="43.5" y="22" width="3.5" height="3.5" rx="0.8" fill="#FACC89"/>
+  <rect x="37" y="30" width="3.5" height="3.5" rx="0.8" fill="#FACC89"/>
+  <!-- House foreground left -->
+  <path d="M12 34L26 21L40 34V52H12V34Z" fill="#1E2A4A" stroke="#FACC89" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="22" y="40" width="8" height="12" rx="1.5" fill="#FACC89"/>
+  <!-- Tiny white sparkle -->
+  <path d="M51 11L52.6 15.4L57 17L52.6 18.6L51 23L49.4 18.6L45 17L49.4 15.4Z" fill="#FFFFFF"/>
+</svg>

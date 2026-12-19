@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bgH" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0B1437"/>
+    </linearGradient>
+    <linearGradient id="coatH" x1="25" y1="74" x2="95" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#bgH)" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="2.5"/>
+  <!-- Shoulders & raised arm checking watch -->
+  <path d="M22 108C25 84 40 74 60 74C80 74 95 84 98 108" fill="url(#coatH)"/>
+  <path d="M74 102L84 82L68 80" stroke="#6366F1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wristwatch -->
+  <circle cx="71" cy="80" r="7" fill="#0F172A" stroke="#22D3EE" stroke-width="2"/>
+  <path d="M71 76V80L74 82" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Neck & Head glancing toward watch -->
+  <rect x="52" y="62" width="16" height="14" rx="6" fill="#E2A87E"/>
+  <circle cx="60" cy="48" r="20" fill="#ECC09C"/>
+  <path d="M40 44C41 30 50 23 61 23C72 23 79 31 80 44C74 37 66 34 58 34C50 34 45 38 40 44Z" fill="#1E293B"/>
+  <path d="M49 44L56 43M64 42L72 44" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="54" cy="50" r="2.2" fill="#0F172A"/>
+  <circle cx="70" cy="50" r="2.2" fill="#0F172A"/>
+  <path d="M55 59C58 58 63 58 66 60" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

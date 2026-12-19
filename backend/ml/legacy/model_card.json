@@ -1,0 +1,23 @@
+{
+ "model": "HistGradientBoostingRegressor (absolute-error loss), target log(price)",
+ "training_rows": 28216,
+ "test_rows": 5858,
+ "test_design": "split by locality: test localities never appear in training",
+ "r2_price": 0.747,
+ "r2_log_price": 0.791,
+ "mae_inr": 2775721,
+ "median_abs_pct_error": 20.9,
+ "within_20pct": 48.1,
+ "within_30pct": 64.8,
+ "fair_range_ratio_low_high": [
+  0.68,
+  1.66
+ ],
+ "data_type": "asking prices from listings (not registered transaction prices)",
+ "data_dates": "listing files carry no dates; treat as a historical snapshot",
+ "shipped_model_fair_range_ratio": [
+  0.69,
+  1.7
+ ],
+ "note": "Figures vary by about 1 percentage point between re-runs; the shipped model's own test gave R2 0.745 and typical error 20.8%."
+}

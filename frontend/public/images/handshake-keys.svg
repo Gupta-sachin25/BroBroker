@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <defs>
+    <linearGradient id="hkGrad" x1="30" y1="30" x2="210" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="hkGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="120" cy="80" r="70" fill="url(#hkGlow)"/>
+  <!-- Subtle house roof behind -->
+  <path d="M56 76L120 26L184 76" stroke="url(#hkGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45"/>
+  <!-- Handshake / key ring motif -->
+  <path d="M52 94L84 76C92 72 102 74 109 80L128 96C134 101 143 101 149 95L188 70" stroke="url(#hkGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 106L96 92M82 114L104 101M94 120L114 109" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round"/>
+  <!-- Glowing house key -->
+  <circle cx="152" cy="64" r="14" fill="#0F172A" stroke="#22D3EE" stroke-width="3"/>
+  <circle cx="152" cy="64" r="5" fill="#22D3EE"/>
+  <path d="M163 74L188 99M177 88L184 81M183 94L190 87" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+</svg>

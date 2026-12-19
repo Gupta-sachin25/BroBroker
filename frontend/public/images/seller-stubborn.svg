@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="coatS" x1="25" y1="74" x2="95" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#bgS)" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="2.5"/>
+  <!-- Shoulders & crossed arms -->
+  <path d="M22 108C24 85 38 74 60 74C82 74 96 85 98 108" fill="url(#coatS)"/>
+  <path d="M32 93C44 85 76 85 88 93" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M35 100C48 93 72 93 85 100" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+  <!-- Neck & Head -->
+  <rect x="52" y="62" width="16" height="14" rx="6" fill="#E2A87E"/>
+  <circle cx="60" cy="48" r="20" fill="#ECC09C"/>
+  <!-- Hair -->
+  <path d="M40 44C40 31 50 24 61 24C73 24 80 32 80 43C75 37 68 35 60 35C52 35 45 38 40 44Z" fill="#1E293B"/>
+  <!-- Firm furrowed brows & straight mouth -->
+  <path d="M48 44L56 46M72 44L64 46" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="52" cy="50" r="2.2" fill="#0F172A"/>
+  <circle cx="68" cy="50" r="2.2" fill="#0F172A"/>
+  <path d="M53 60H67" stroke="#7C2D12" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

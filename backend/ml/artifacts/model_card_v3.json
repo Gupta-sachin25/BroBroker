@@ -1,0 +1,336 @@
+{
+ "version": "v3.202612181727",
+ "created_at": "2026-12-18T17:27:42.239104+00:00",
+ "dataset_version": "v3-b25826006a",
+ "algorithm": "lgbm_huber_lppsf",
+ "target": "log(price per sqft); price = exp(prediction) * sqft",
+ "features": [
+  "city_cat",
+  "posted_by",
+  "logsqft",
+  "bhk",
+  "sqft_per_bhk",
+  "resale",
+  "under_construction",
+  "rera",
+  "latitude",
+  "longitude",
+  "dist_center_km",
+  "has_coords",
+  "city_med",
+  "city_p25",
+  "city_p75",
+  "city_n_log",
+  "loc_n_log",
+  "loc_med",
+  "loc_shrunk",
+  "loc_bhk_med",
+  "loc_bhk_n",
+  "loc_std",
+  "loc_rel_size",
+  "n10_med",
+  "n30_med",
+  "n30_wavg",
+  "n30_std",
+  "n100_med",
+  "d1_cnt",
+  "d3_cnt",
+  "d3_med",
+  "d10_med",
+  "dmin",
+  "d30",
+  "nbr_bhk_med",
+  "size_adj",
+  "tok_mean",
+  "tok_n_log"
+ ],
+ "training_rows_production": 27244,
+ "train_rows_eval": 20229,
+ "test_rows": 7015,
+ "test_unseen_locality_rows": 4078,
+ "test_design": "untouched test: 15% of localities held out entirely + 15% of near-duplicate unit groups from the other localities",
+ "test_metrics": {
+  "all": {
+   "n": 7015,
+   "r2_price": 0.7952,
+   "r2_log_price": 0.8817,
+   "mae_inr": 2014128,
+   "rmse_inr": 5589009,
+   "median_ape_pct": 15.46,
+   "mape_pct": 20.7,
+   "within_10pct": 33.7,
+   "within_20pct": 61.4,
+   "within_30pct": 77.6,
+   "median_bias_pct": 1.56
+  },
+  "unseen_locality": {
+   "n": 4078,
+   "r2_price": 0.7227,
+   "r2_log_price": 0.8483,
+   "mae_inr": 2385088,
+   "rmse_inr": 6761897,
+   "median_ape_pct": 18.52,
+   "mape_pct": 24.2,
+   "within_10pct": 28.2,
+   "within_20pct": 53.3,
+   "within_30pct": 70.6,
+   "median_bias_pct": 2.32
+  },
+  "known_locality": {
+   "n": 2937,
+   "r2_price": 0.9176,
+   "r2_log_price": 0.9292,
+   "mae_inr": 1499053,
+   "rmse_inr": 3335120,
+   "median_ape_pct": 12.2,
+   "mape_pct": 15.85,
+   "within_10pct": 41.5,
+   "within_20pct": 72.6,
+   "within_30pct": 87.3,
+   "median_bias_pct": 0.59
+  }
+ },
+ "legacy_retrained_test_metrics": {
+  "all": {
+   "n": 7015,
+   "r2_price": 0.781,
+   "r2_log_price": 0.8476,
+   "mae_inr": 2310435,
+   "rmse_inr": 5779779,
+   "median_ape_pct": 17.24,
+   "mape_pct": 23.11,
+   "within_10pct": 31.3,
+   "within_20pct": 56.0,
+   "within_30pct": 72.5,
+   "median_bias_pct": -0.83
+  },
+  "unseen_locality": {
+   "n": 4078,
+   "r2_price": 0.7403,
+   "r2_log_price": 0.8099,
+   "mae_inr": 2653112,
+   "rmse_inr": 6544349,
+   "median_ape_pct": 21.03,
+   "mape_pct": 26.59,
+   "within_10pct": 25.6,
+   "within_20pct": 48.3,
+   "within_30pct": 65.4,
+   "median_bias_pct": -1.67
+  },
+  "known_locality": {
+   "n": 2937,
+   "r2_price": 0.8494,
+   "r2_log_price": 0.901,
+   "mae_inr": 1834630,
+   "rmse_inr": 4508057,
+   "median_ape_pct": 13.43,
+   "mape_pct": 18.28,
+   "within_10pct": 39.2,
+   "within_20pct": 66.8,
+   "within_30pct": 82.3,
+   "median_bias_pct": 0.25
+  }
+ },
+ "legacy_shipped_test_metrics_contaminated": {
+  "all": {
+   "n": 7015,
+   "r2_price": 0.9091,
+   "r2_log_price": 0.9272,
+   "mae_inr": 1407264,
+   "rmse_inr": 3724286,
+   "median_ape_pct": 10.13,
+   "mape_pct": 15.0,
+   "within_10pct": 49.4,
+   "within_20pct": 74.0,
+   "within_30pct": 86.6,
+   "median_bias_pct": -0.06
+  },
+  "unseen_locality": {
+   "n": 4078,
+   "r2_price": 0.9103,
+   "r2_log_price": 0.9248,
+   "mae_inr": 1388062,
+   "rmse_inr": 3845804,
+   "median_ape_pct": 10.23,
+   "mape_pct": 15.39,
+   "within_10pct": 49.1,
+   "within_20pct": 73.5,
+   "within_30pct": 85.9,
+   "median_bias_pct": -0.08
+  },
+  "known_locality": {
+   "n": 2937,
+   "r2_price": 0.9067,
+   "r2_log_price": 0.9297,
+   "mae_inr": 1433926,
+   "rmse_inr": 3548668,
+   "median_ape_pct": 10.06,
+   "mape_pct": 14.46,
+   "within_10pct": 49.8,
+   "within_20pct": 74.6,
+   "within_30pct": 87.7,
+   "median_bias_pct": -0.01
+  }
+ },
+ "baseline_city_median": {
+  "all": {
+   "n": 7015,
+   "r2_price": 0.553,
+   "r2_log_price": 0.7704,
+   "mae_inr": 3132430,
+   "rmse_inr": 8256513,
+   "median_ape_pct": 22.64,
+   "mape_pct": 29.34,
+   "within_10pct": 25.8,
+   "within_20pct": 45.8,
+   "within_30pct": 62.1,
+   "median_bias_pct": -0.88
+  },
+  "unseen_locality": {
+   "n": 4078,
+   "r2_price": 0.5523,
+   "r2_log_price": 0.7754,
+   "mae_inr": 3032522,
+   "rmse_inr": 8592703,
+   "median_ape_pct": 22.55,
+   "mape_pct": 29.43,
+   "within_10pct": 25.7,
+   "within_20pct": 46.0,
+   "within_30pct": 62.1,
+   "median_bias_pct": -0.96
+  },
+  "known_locality": {
+   "n": 2937,
+   "r2_price": 0.5533,
+   "r2_log_price": 0.7599,
+   "mae_inr": 3271151,
+   "rmse_inr": 7765620,
+   "median_ape_pct": 22.7,
+   "mape_pct": 29.22,
+   "within_10pct": 26.0,
+   "within_20pct": 45.4,
+   "within_30pct": 62.0,
+   "median_bias_pct": -0.67
+  }
+ },
+ "baseline_locality_or_neighbour_median": {
+  "all": {
+   "n": 7015,
+   "r2_price": 0.7512,
+   "r2_log_price": 0.8258,
+   "mae_inr": 2398853,
+   "rmse_inr": 6159822,
+   "median_ape_pct": 18.29,
+   "mape_pct": 25.23,
+   "within_10pct": 30.6,
+   "within_20pct": 53.4,
+   "within_30pct": 70.8,
+   "median_bias_pct": 1.54
+  },
+  "unseen_locality": {
+   "n": 4078,
+   "r2_price": 0.7156,
+   "r2_log_price": 0.7818,
+   "mae_inr": 2598108,
+   "rmse_inr": 6848583,
+   "median_ape_pct": 21.06,
+   "mape_pct": 29.13,
+   "within_10pct": 27.8,
+   "within_20pct": 48.1,
+   "within_30pct": 64.8,
+   "median_bias_pct": 2.5
+  },
+  "known_locality": {
+   "n": 2937,
+   "r2_price": 0.8111,
+   "r2_log_price": 0.888,
+   "mae_inr": 2122190,
+   "rmse_inr": 5050045,
+   "median_ape_pct": 15.5,
+   "mape_pct": 19.82,
+   "within_10pct": 34.4,
+   "within_20pct": 60.7,
+   "within_30pct": 79.1,
+   "median_bias_pct": 0.84
+  }
+ },
+ "intervals": {
+  "method": "Mondrian split-conformal on out-of-fold log residuals per data-coverage tier (80% nominal)",
+  "tiers": {
+   "strong_locality": {
+    "n_calibration": 3020,
+    "low_ratio": 0.7947,
+    "high_ratio": 1.2679,
+    "median_ratio": 1.0018,
+    "typical_abs_pct_error": 11.4,
+    "reliability": "High"
+   },
+   "some_locality": {
+    "n_calibration": 2289,
+    "low_ratio": 0.778,
+    "high_ratio": 1.2848,
+    "median_ratio": 0.9947,
+    "typical_abs_pct_error": 12.0,
+    "reliability": "High"
+   },
+   "nearby_only": {
+    "n_calibration": 5360,
+    "low_ratio": 0.7217,
+    "high_ratio": 1.4121,
+    "median_ratio": 1.0095,
+    "typical_abs_pct_error": 17.0,
+    "reliability": "Medium"
+   },
+   "sparse": {
+    "n_calibration": 6811,
+    "low_ratio": 0.6498,
+    "high_ratio": 1.4253,
+    "median_ratio": 0.9534,
+    "typical_abs_pct_error": 19.1,
+    "reliability": "Low"
+   }
+  },
+  "test_coverage": {
+   "strong_locality": {
+    "n_test": 1468,
+    "nominal": 80.0,
+    "empirical_coverage_pct": 82.1,
+    "test_median_ape_pct": 11.35
+   },
+   "some_locality": {
+    "n_test": 1043,
+    "nominal": 80.0,
+    "empirical_coverage_pct": 80.2,
+    "test_median_ape_pct": 12.98
+   },
+   "nearby_only": {
+    "n_test": 2170,
+    "nominal": 80.0,
+    "empirical_coverage_pct": 81.8,
+    "test_median_ape_pct": 16.7
+   },
+   "sparse": {
+    "n_test": 2334,
+    "nominal": 80.0,
+    "empirical_coverage_pct": 79.0,
+    "test_median_ape_pct": 19.69
+   }
+  },
+  "reliability_rule": "High if out-of-fold typical error <= 12.5%, Medium if <= 17.5%, otherwise Low"
+ },
+ "importance_pct_points_median_ape_increase": {
+  "size": 30.2,
+  "locality price level": 8.63,
+  "city price level": 7.96,
+  "nearby listings' price level": 2.96,
+  "locality name similarity": 0.85,
+  "bedrooms": 0.42,
+  "posted by": 0.41,
+  "construction status": 0.23,
+  "RERA": 0.16,
+  "location coordinates": -0.08
+ },
+ "promoted_over_legacy": true,
+ "price_type": "asking prices from listings (not registered transaction prices)",
+ "data_dates": "no listing dates in the source files; time-based validation not possible"
+}

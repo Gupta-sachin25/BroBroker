@@ -1,0 +1,46 @@
+{
+ "models": [
+  {
+   "version": "v2-legacy",
+   "file": "../legacy/brokerzero_final_model_v2.joblib",
+   "algorithm": "HistGradientBoosting abs loss, log(price)",
+   "test_all_retrained_on_v3_split": {
+    "n": 7015,
+    "r2_price": 0.7677,
+    "r2_log_price": 0.8449,
+    "mae_inr": 2333842,
+    "rmse_inr": 5952061,
+    "median_ape_pct": 17.3,
+    "mape_pct": 23.38,
+    "within_10pct": 31.6,
+    "within_20pct": 55.6,
+    "within_30pct": 72.0,
+    "median_bias_pct": -0.21
+   },
+   "promoted": false,
+   "role": "backup"
+  },
+  {
+   "version": "v3.202612181727",
+   "file": "brokerzero_model_v3.joblib",
+   "dataset_version": "v3-b25826006a",
+   "algorithm": "lgbm_huber_lppsf",
+   "test_all": {
+    "n": 7015,
+    "r2_price": 0.7952,
+    "r2_log_price": 0.8817,
+    "mae_inr": 2014128,
+    "rmse_inr": 5589009,
+    "median_ape_pct": 15.46,
+    "mape_pct": 20.7,
+    "within_10pct": 33.7,
+    "within_20pct": 61.4,
+    "within_30pct": 77.6,
+    "median_bias_pct": 1.56
+   },
+   "promoted": true,
+   "created_at": "2026-12-18T17:27:42.239104+00:00"
+  }
+ ],
+ "current": "v3.202612181727"
+}

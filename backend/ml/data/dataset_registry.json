@@ -1,0 +1,43 @@
+{
+ "datasets": [
+  {
+   "version": "v3-b25826006a",
+   "created_at": "2026-12-18T17:05:17.420957+00:00",
+   "raw_file": "brokerzero_improved_v2.csv",
+   "raw_sha256": "b25826006a6c6331988a42f7dad5ccee93097ad54d77cb80e989b8295c023de0",
+   "clean_file": "brokerzero_clean_v3.csv.gz",
+   "clean_sha256": "88f57d49e9f5789ecc3f851344021c7bee8376b1d84e91c1af6f5e831b89f1fb",
+   "rows": 57135,
+   "train_eligible_rows": 27244,
+   "pipeline": "ml/data_pipeline.py",
+   "sources": [
+    {
+     "name": "Housing Prices in Metropolitan Areas of India (Kaggle)",
+     "use": "supplement only (no coordinates); not used to train the shipped model",
+     "rows_after_cleaning": 28919,
+     "price_type": "asking price",
+     "dates": "not stated in the files"
+    },
+    {
+     "name": "House Price Prediction Challenge, train.csv (Kaggle)",
+     "use": "trains the shipped model and supplies comparables, distributions and locality statistics",
+     "rows_after_cleaning": 28216,
+     "price_type": "asking price",
+     "dates": "not stated in the files"
+    }
+   ]
+  }
+ ],
+ "current": "v3-b25826006a",
+ "external": {
+  "rbi_city_hpi_2022base": {
+   "publisher": "Reserve Bank of India, House Price Index (quarterly, 18 cities, base 2022-23 = 100)",
+   "compiled_by": "Measure of India (CC BY 4.0), from RBI DBIE report 688",
+   "fetched_at": "2026-12-18T17:36:32.050226+00:00",
+   "raw_sha256": "4b6c6fd8048255c89c54cf1912bf5c735355b37baa2f2d84330de6d0e2fb2b38",
+   "first_quarter": "Q1:2022-23",
+   "last_quarter": "Q1:2026-27",
+   "rows": 306
+  }
+ }
+}

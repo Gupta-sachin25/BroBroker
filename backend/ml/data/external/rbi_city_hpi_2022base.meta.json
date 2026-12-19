@@ -1,0 +1,56 @@
+{
+ "publisher": "Reserve Bank of India, House Price Index (quarterly, 18 cities, base 2022-23 = 100)",
+ "rbi_portal": "https://data.rbi.org.in/DBIE/#/dbie/home  (Statistics > Real Sector > Prices & Wages)",
+ "compiled_copy": "https://measure.thisindianlife.today/data/housing-rbi-2022.csv",
+ "compiled_by": "Measure of India (CC BY 4.0), from RBI DBIE report 688",
+ "index_type": "official index based on registered transactions (not listing asking prices)",
+ "fetched_from": "/tmp/hpi.csv",
+ "fetched_at": "2026-12-18T17:36:32.050226+00:00",
+ "raw_sha256": "4b6c6fd8048255c89c54cf1912bf5c735355b37baa2f2d84330de6d0e2fb2b38",
+ "cities": [
+  "Ahmedabad",
+  "Bangalore",
+  "Chandigarh",
+  "Chennai",
+  "Delhi",
+  "Gautam Buddha Nagar",
+  "Ghaziabad",
+  "Hyderabad",
+  "Jaipur",
+  "Kanpur",
+  "Kochi",
+  "Kolkata",
+  "Lucknow",
+  "Mumbai",
+  "Nagpur",
+  "Pune",
+  "Thane",
+  "Thiruvananthapuram"
+ ],
+ "first_quarter": "Q1:2022-23",
+ "last_quarter": "Q1:2026-27",
+ "rows": 306,
+ "validation": [
+  {
+   "check": "city_count",
+   "value": 18,
+   "ok": true
+  },
+  {
+   "check": "base_year_2022_23_mean_is_100",
+   "max_abs_deviation": 0.003,
+   "ok": true
+  },
+  {
+   "check": "consecutive_quarters",
+   "gaps": 0,
+   "ok": true
+  },
+  {
+   "check": "plausible_range_50_200",
+   "min": 90.66,
+   "max": 166.85,
+   "ok": true
+  }
+ ]
+}
