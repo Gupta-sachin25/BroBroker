@@ -130,7 +130,7 @@ async def delete_saved(sid: str, user: dict = Depends(current_user)):
 @router.get("/alerts")
 async def get_alerts(user: dict = Depends(current_user)):
     return {"alerts": {k: bool(user.get("alerts", {}).get(k)) for k in ALERT_KEYS},
-            "note": "Alerts are preferences only. They are sent when new data is loaded; BrokerZero does not have live listing feeds."}
+            "note": "Alerts are preferences only. They are sent when new data is loaded; BroBroker does not have live listing feeds."}
 
 
 class AlertsIn(BaseModel):
@@ -157,7 +157,7 @@ async def get_checklist(sid: str, user: dict = Depends(current_user)):
     d = await _owned(sid, user)
     items = {k: bool(d.get("checklist", {}).get(k)) for k in CHECKLIST_ITEMS}
     return {"saved_id": sid, "items": items, "done": sum(items.values()), "total": len(items),
-            "disclaimer": "Checklist items are reminders. BrokerZero does not verify title, RERA status or legal clearance."}
+            "disclaimer": "Checklist items are reminders. BroBroker does not verify title, RERA status or legal clearance."}
 
 
 class ChecklistIn(BaseModel):

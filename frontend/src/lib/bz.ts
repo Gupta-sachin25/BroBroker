@@ -136,7 +136,7 @@ export async function downloadReport(body: PredictBody): Promise<void> {
   const url = URL.createObjectURL(await res.blob());
   const a = document.createElement("a");
   a.href = url;
-  a.download = `BrokerZero_${body.locality.replace(/\s+/g, "_")}_report.pdf`;
+  a.download = `BroBroker_${body.locality.replace(/\s+/g, "_")}_report.pdf`;
   document.body.appendChild(a);
   a.click();
   a.remove();

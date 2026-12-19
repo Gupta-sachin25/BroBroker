@@ -6,11 +6,12 @@ import logging
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
 
 from lib.db import db
+from lib.rate_limit import RateLimiter
 from models.ai import ChatIn, ChatOut, NegotiationPublic, NegotiationReplay, NegotiationStartIn, OfferIn, PropertyContext, SessionOut
 from services import assistant as A
 from services import llm
@@ -20,6 +21,7 @@ from services.valuation import ValuationError, get_valuation_service
 log = logging.getLogger("routers.ai")
 router = APIRouter(tags=["ai"])
 HISTORY_TURNS = 12
+_ai_limit = RateLimiter(max_requests=40, window_seconds=60)
 
 
 def now():
@@ -48,12 +50,13 @@ async def _save(sid, prop, user, reply):
         {"role": "user", "content": user, "created_at": now()}, {"role": "assistant", "content": reply, "created_at": now()}]}}})
 
 
-@router.post("/assistant/chat", response_model=ChatOut)
+@router.post("/assistant/chat", response_model=ChatOut, dependencies=[Depends(_ai_limit)])
 async def assistant_chat(req: ChatIn):
     """Non-streaming answer (JSON). Retrieves backend facts first, then asks the LLM to answer only from them."""
     sid, prop, history, grounding = await _prepare(req)
     try:
         reply = await llm.complete(A.SYSTEM_PROMPT, history, A.compose_user_turn(req.message, grounding), sid)
+        reply = A.verify_reply_grounding(reply, grounding)
         model_name = "/".join(llm.provider_model())
     except llm.LLMUnavailable:
         reply, model_name = A.data_only_reply(grounding), "data-only"   # no LLM configured/reachable: still answer from backend data
@@ -61,7 +64,7 @@ async def assistant_chat(req: ChatIn):
     return ChatOut(session_id=sid, reply=reply, grounding=grounding, property=PropertyContext(**prop) if prop else None, model=model_name)
 
 
-@router.post("/assistant/chat/stream")
+@router.post("/assistant/chat/stream", dependencies=[Depends(_ai_limit)])
 async def assistant_chat_stream(req: ChatIn):
     """Server-sent events: {"grounding":...} first, then {"delta": "..."} chunks, then {"done": true, "session_id": ...}."""
     sid, prop, history, grounding = await _prepare(req)
@@ -138,7 +141,7 @@ def _public(doc: dict) -> NegotiationPublic:
     return NegotiationPublic(session_id=doc["id"], property=PropertyContext(**doc["property"]), history=doc["history"], created_at=doc["created_at"], **v)
 
 
-@router.post("/negotiation/sessions", response_model=NegotiationPublic)
+@router.post("/negotiation/sessions", response_model=NegotiationPublic, dependencies=[Depends(_ai_limit)])
 async def negotiation_start(req: NegotiationStartIn):
     prop = req.property.model_dump(exclude_none=True)
     if not prop.get("asking_price"):

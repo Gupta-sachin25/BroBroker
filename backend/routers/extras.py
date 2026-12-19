@@ -9,10 +9,11 @@ from typing import Optional
 
 import httpx
 import numpy as np
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
+from lib.rate_limit import RateLimiter
 from ml.data_pipeline import haversine_km, normalize_locality
 from models.valuation import PredictIn
 from services.valuation import ValuationError, get_valuation_service
@@ -30,6 +31,7 @@ CATEGORIES = {
 }
 _CACHE: dict[tuple, tuple[float, dict]] = {}
 CACHE_TTL = 24 * 3600
+_amen_limit = RateLimiter(max_requests=30, window_seconds=60)
 
 
 def _svc():
@@ -49,7 +51,7 @@ def _fetch_overpass(lat: float, lon: float, radius_m: int) -> list[dict]:
     last = None
     for url in OVERPASS_URLS:
         try:
-            r = httpx.post(url, data={"data": q}, timeout=10.0, headers={"User-Agent": "BrokerZero/3.0"})
+            r = httpx.post(url, data={"data": q}, timeout=10.0, headers={"User-Agent": "BroBroker/3.0"})
             r.raise_for_status()
             return r.json().get("elements", [])
         except Exception as exc:
@@ -102,6 +104,8 @@ def amenities_for(lat: float, lon: float, radius_km: float = 2.0) -> dict:
            "counts": {k: len(v) for k, v in out.items()},
            "places": {k: sorted(v, key=lambda x: x["distance_km"])[:8] for k, v in out.items()},
            "nearest_km": {k: (min(x["distance_km"] for x in v) if v else None) for k, v in out.items()}}
+    if len(_CACHE) > 500:
+        _CACHE.clear()
     _CACHE[key] = (time.time(), res)
     return res
 
@@ -116,7 +120,7 @@ def _centre(city: str, locality: Optional[str], lat, lon):
     return None, None, "none"
 
 
-@router.get("/amenities")
+@router.get("/amenities", dependencies=[Depends(_amen_limit)])
 async def amenities(latitude: float = Query(ge=6, le=37.5), longitude: float = Query(ge=68, le=98), radius_km: float = Query(2.0, gt=0, le=5)):
     return await run_in_threadpool(amenities_for, latitude, longitude, radius_km)
 

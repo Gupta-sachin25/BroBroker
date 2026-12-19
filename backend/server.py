@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
 # Create the main app without a prefix
 app = FastAPI(
     lifespan=lifespan,
-    title="BrokerZero API",
+    title="BroBroker API",
     description="Property price estimation (ML), grounded AI property assistant and seller negotiation simulator. "
                 "Estimates are based on listing asking prices and are not official valuations.",
     version="3.0",

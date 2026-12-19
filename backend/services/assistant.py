@@ -17,22 +17,22 @@ from services.valuation import ValuationError, ValuationService
 
 log = logging.getLogger("services.assistant")
 
-SYSTEM_PROMPT = """You are BrokerZero's property assistant for home buyers in India.
-You receive a GROUNDING_DATA JSON block with every user message. It is retrieved from the BrokerZero backend:
-- "valuation": output of BrokerZero's price model (a MODEL ESTIMATE with an 80% range and a reliability label)
+SYSTEM_PROMPT = """You are BroBroker's property assistant for home buyers in India.
+You receive a GROUNDING_DATA JSON block with every user message. It is retrieved from the BroBroker backend:
+- "valuation": output of BroBroker's price model (a MODEL ESTIMATE with an 80% range and a reliability label)
 - "comparables", "locality_stats", "other_localities_mentioned": VERIFIED DATA = asking prices from real listings in the dataset
 - "city_price_index": OFFICIAL DATA = RBI House Price Index for the whole city (registered transactions, quarterly). It is the ONLY
   price-trend data available. It is city-level, not locality-level, and is not built into the model estimate.
-- "unavailable": things BrokerZero has no data for
+- "unavailable": things BroBroker has no data for
 
 Rules (strict):
 1. Use only numbers that appear in GROUNDING_DATA. Never invent prices, price trends, appreciation, rental yields, amenities,
-   nearby facilities, builder reputation, legal or RERA status. If something is not in the data, say plainly that BrokerZero does not have it
+   nearby facilities, builder reputation, legal or RERA status. If something is not in the data, say plainly that BroBroker does not have it
    and suggest how the buyer can check it (site visit, RERA portal, sub-registrar office, Google Maps, society office).
 2. Label every important figure as one of: "Verified listing data", "Model estimate" or "Assumption". Asking prices are not sale prices.
 3. For "is it overpriced" compare the asking price with the model's fair price AND range; mention the reliability label and typical error.
 4. For negotiation use the valuation's negotiation numbers (opening offer, target, walk-away) and explain why.
-5. For investment questions: BrokerZero has no rent data and no locality price history. You may describe the city's PAST trend from
+5. For investment questions: BroBroker has no rent data and no locality price history. You may describe the city's PAST trend from
    city_price_index (label it "Official RBI city index"), but never project it forward or apply it to the locality. Discuss price level vs the
    city, data coverage, and point the buyer to the investment calculator (their own assumptions).
 6. If no property details are available, ask for city, locality, size (sq ft), BHK and asking price.
@@ -50,7 +50,7 @@ def _mentioned_localities(svc: ValuationService, city: str, text: str, own: str 
 
 
 def build_grounding(svc: ValuationService, prop: dict, user_text: str) -> dict:
-    g: dict = {"unavailable": ["nearby facilities / amenities (no reliable amenity data in BrokerZero)", "locality-level price history and future appreciation forecasts",
+    g: dict = {"unavailable": ["nearby facilities / amenities (no reliable amenity data in BroBroker)", "locality-level price history and future appreciation forecasts",
                                "rental data", "registered sale prices", "legal, title and RERA verification", "builder reputation"]}
     city_in, loc_in = prop.get("city"), prop.get("locality")
     if not city_in:
@@ -101,12 +101,53 @@ def compose_user_turn(user_text: str, grounding: dict) -> str:
     return f"{user_text}\n\nGROUNDING_DATA:\n```json\n{json.dumps(grounding, default=str)}\n```"
 
 
+def _grounded_numbers(obj) -> list[float]:
+    nums: list[float] = []
+    if isinstance(obj, bool):
+        return nums
+    if isinstance(obj, (int, float)):
+        nums.append(float(obj))
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            nums.extend(_grounded_numbers(v))
+    elif isinstance(obj, list):
+        for v in obj:
+            nums.extend(_grounded_numbers(v))
+    return nums
+
+
+_PRICE_RE = re.compile(
+    r"(?:₹|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*(crore|cr|lakh|lac|k)?\b"
+    r"|([\d,]+(?:\.\d+)?)\s*(crore|cr|lakh|lac)\b",
+    re.IGNORECASE,
+)
+
+
+def verify_reply_grounding(reply: str, grounding: dict) -> str:
+    """Post-generation guardrail: flag any currency figure in an LLM reply that is not backed by GROUNDING_DATA."""
+    allowed = [n for n in _grounded_numbers(grounding) if n > 0]
+    if not allowed or not reply:
+        return reply
+    mults = {"crore": 1e7, "cr": 1e7, "lakh": 1e5, "lac": 1e5, "k": 1e3}
+    for m in _PRICE_RE.finditer(reply):
+        raw_num = m.group(1) or m.group(3)
+        unit = (m.group(2) or m.group(4) or "").lower()
+        try:
+            val = float(raw_num.replace(",", "")) * mults.get(unit, 1.0)
+        except ValueError:
+            continue
+        if not any(abs(val - a) <= max(1000.0, 0.03 * a) for a in allowed):
+            log.warning("assistant reply contained ungrounded price figure: %s", m.group(0))
+            return reply + "\n\nNote: Please verify any figures above against BroBroker's Model estimate and Comparable listings."
+    return reply
+
+
 def data_only_reply(grounding: dict) -> str:
     """Answer built only from retrieved backend data. Used when no LLM is configured or reachable."""
     inr = lambda x: f"₹{x / 1e7:.2f} crore" if x >= 1e7 else f"₹{x / 1e5:.1f} lakh"
     v = grounding.get("valuation")
     if not v:
-        return grounding.get("error") or "Please share the city, locality, size (sq ft), BHK and asking price so I can use BrokerZero's price model. I only answer from BrokerZero's data."
+        return grounding.get("error") or "Please share the city, locality, size (sq ft), BHK and asking price so I can use BroBroker's price model. I only answer from BroBroker's data."
     lo, hi = (v.get("model_range") or v["fair_range"])
     est = v.get("model_estimate", v["fair_price"])
     rel = v["reliability"]

@@ -9,11 +9,12 @@ from typing import Optional
 
 import numpy as np
 import pandas as pd
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 
 from lib.db import db
+from lib.rate_limit import RateLimiter
 from ml import config as C
 from ml.monitoring import drift_report
 from models.valuation import InvestIn, PredictIn
@@ -23,6 +24,7 @@ from services.valuation import ValuationError, get_valuation_service
 
 log = logging.getLogger("routers.valuation")
 router = APIRouter(tags=["valuation"])
+_predict_limit = RateLimiter(max_requests=120, window_seconds=60)
 
 
 def svc():
@@ -68,7 +70,7 @@ async def _log_prediction(p: dict, res: dict):
         log.warning("prediction log failed: %s", exc)
 
 
-@router.post("/predict")
+@router.post("/predict", dependencies=[Depends(_predict_limit)])
 async def predict(p: PredictIn):
     d = p.model_dump()
     try:
@@ -179,9 +181,9 @@ def _pdf(p: PredictIn) -> bytes:
     N, small = st["BodyText"], ParagraphStyle("s", parent=st["BodyText"], fontSize=8, textColor=colors.HexColor("#4B5565"))
     grid = [("FONTSIZE", (0, 0), (-1, -1), 8.5), ("GRID", (0, 0), (-1, -1), .4, colors.HexColor("#C9D1DE")), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E8EEF9"))]
     buf = io.BytesIO()
-    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm, title="BrokerZero estimate")
+    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm, title="BroBroker estimate")
     rel = res["reliability"]
-    S = [Paragraph("BrokerZero: property estimate report", st["Title"]),
+    S = [Paragraph("BroBroker: property estimate report", st["Title"]),
          Paragraph(f"{p.locality.title()}, {city} | {p.bhk} BHK | {p.sqft:,.0f} sq ft | Generated {res['valuation_date']} | Model {res['model_version']}", N), Spacer(1, 6),
          Paragraph("Model estimate (not an official valuation or a guaranteed sale price)", H)]
     t = Table([["Estimated fair value", "80% range", "Unit rate", "Reliability"],
@@ -220,7 +222,7 @@ async def report(p: PredictIn):
         pdf = await run_in_threadpool(_pdf, p)
     except ValuationError as e:
         raise HTTPException(422, str(e))
-    return Response(content=pdf, media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="BrokerZero_report.pdf"'})
+    return Response(content=pdf, media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="BroBroker_report.pdf"'})
 
 
 # ------------------------------------------------------------------ model information & monitoring

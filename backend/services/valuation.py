@@ -331,7 +331,7 @@ class ValuationService:
             "main_factors": e["factors"],
             "locality_context": {"locality": e["locality"], "city": e["city"], "listings_in_locality": e["listings_in_locality"],
                                  "locality_median_ppsf": e["locality_median_ppsf"], "city_median_ppsf": e["city_median_ppsf"],
-                                 "source": "asking prices from listings in the BrokerZero dataset"},
+                                 "source": "asking prices from listings in the BroBroker dataset"},
             "limitations": [
                 "Trained on asking prices from public listings, not registered sale prices; actual deals usually close below asking.",
                 "The listing data has no dates, so the estimate reflects the period the data was collected, not today's market.",
